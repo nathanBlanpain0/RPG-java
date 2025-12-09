@@ -4,6 +4,8 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.Objects;
+
 /**
  * Point d'entrée principal pour l'application graphique du jeu de rôle.
  * Cette classe initialise l'interface utilisateur JavaFX.
@@ -17,8 +19,8 @@ public class RpgApplication extends Application {
         
         // Création de la scène principale
         Scene scene = new Scene(mainController.getMainPane(), 1024, 768);
-        scene.getStylesheets().add(getClass().getResource("/styles/main.css").toExternalForm());
-        
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/styles/main.css")).toExternalForm());
+
         // Configuration de la fenêtre principale
         primaryStage.setTitle("RPG Game");
         primaryStage.setScene(scene);

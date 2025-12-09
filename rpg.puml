@@ -1,29 +1,146 @@
 @startuml
 
-abstract class GameCharacter {
-    String name
-    int health
-    int experiencepoints
-    int level
+' Hide empty members to keep diagram clean
+hide empty members
+skinparam classAttributeIconSize 0
 
+package "rpg" {
+
+    class GameConfiguration <<Singleton>> {
+        - {static} GameConfiguration instance
+        - int level_difficulty
+        - int team_size
+        - GameConfiguration()
+        + {static} GameConfiguration getInstance()
+    }
+
+    abstract class GameCharacter {
+        - String name
+        - int health
+        - int experiencePoints
+        - int level
+        + GameCharacter(String name)
+        + {abstract} int attack()
+        + {abstract} int defense()
+        + {abstract} int damage(int damage)
+        + {abstract} void applyDamage(int damage)
+        + void reset()
+        + boolean isDead()
+    }
+
+    class Warrior extends GameCharacter {
+        - int strength
+    }
+
+    class Wizard extends GameCharacter {
+        - int intelligence
+    }
+
+    class Priest extends GameCharacter {
+        - int wisdom
+        + int heal(GameCharacter target)
+    }
+
+    class Team {
+        - String name
+        + void addPlayer(GameCharacter player)
+        + void removePlayer(GameCharacter player)
+        + Collection<GameCharacter> getPlayers()
+        + Collection<GameCharacter> getLivingPlayers()
+        + void reset()
+        + boolean hasLivingCharacters()
+    }
+
+    interface CombatManager {
+        + void startCombat(Team team1, Team team2)
+        + void stopCombat()
+        + boolean isCombatInProgress()
+        + void nextTurn()
+        + void executeTurn(Team team1, Team team2)
+        + Team getWinner()
+    }
+
+    interface TeamManager {
+        + Team addTeam(String name)
+        + void removeTeam(Team team)
+        + void addCharacterToTeam(GameCharacter character, Team team)
+        + Collection<Team> getTeams()
+        + void resetTeams()
+    }
 }
 
-class Warrior extends GameCharacter {
-    int strength
+package "rpg.impl" {
+    class SimpleCombatManager implements CombatManager {
+        - Team team1
+        - Team team2
+        - boolean combatInProgress
+        + void addCombatStateListener(CombatStateListener listener)
+    }
+
+    class SimpleTeamManager implements TeamManager {
+        - Map<String, Team> teams
+    }
+
+    interface CombatStateListener {
+        + void onCombatStarted(Team team1, Team team2)
+        + void onCombatEnded(Team winner, Team loser)
+        + void onTurnCompleted(Team activeTeam, Team opposingTeam)
+        + void onCharacterDamaged(String name, int damage, int health)
+    }
 }
 
-class Wizard extends GameCharacter {
-    int intelligence
+package "rpg.gui" {
+
+    class MainController implements CombatStateListener {
+        + void initializeControllers()
+    }
+
+    package "controllers" {
+        class CombatController implements CombatStateListener {
+            + void startCombat()
+            + void nextTurn()
+            + void stopCombat()
+        }
+
+        class TeamController {
+            + void createTeam()
+            + void selectTeamsForCombat()
+        }
+
+        class UIController {
+            + void updateTeamViews(Team t1, Team t2)
+            + void updateCombatStatus(String status, Color color)
+        }
+
+        class LogController {
+            + void addLogMessage(String message)
+        }
+    }
+
+    package "components" {
+        class CharacterView
+        class TeamView
+    }
 }
 
-class Healer extends GameCharacter {
-    int wisdom
-}
+' Relationships
+Team "1" o-- "*" GameCharacter : contains
+SimpleCombatManager o-- "*" CombatStateListener : notifies
 
-class Team {
-    String name
-}
+' GUI Relationships
+MainController --> CombatController
+MainController --> TeamController
+MainController --> UIController
+MainController --> LogController
 
-Team "1" *-- "1..*" GameCharacter
+CombatController --> CombatManager
+CombatController --> UIController
+CombatController --> LogController
+
+TeamController --> TeamManager
+TeamController --> LogController
+
+UIController ..> TeamView : creates
+TeamView ..> CharacterView : creates
 
 @enduml
