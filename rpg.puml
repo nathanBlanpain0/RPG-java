@@ -1,12 +1,12 @@
 @startuml
 
 ' Hide empty members to keep diagram clean
-hide empty members
+Hide empty members
 skinparam classAttributeIconSize 0
 
-package "rpg" {
+Package "rpg" {
 
-    class GameConfiguration <<Singleton>> {
+    Class GameConfiguration <<Singleton>> {
         - {static} GameConfiguration instance
         - int level_difficulty
         - int team_size
@@ -14,7 +14,7 @@ package "rpg" {
         + {static} GameConfiguration getInstance()
     }
 
-    abstract class GameCharacter {
+    Abstract class GameCharacter {
         - String name
         - int health
         - int experiencePoints
@@ -28,20 +28,20 @@ package "rpg" {
         + boolean isDead()
     }
 
-    class Warrior extends GameCharacter {
+    Class Warrior extends GameCharacter {
         - int strength
     }
 
-    class Wizard extends GameCharacter {
+    Class Wizard extends GameCharacter {
         - int intelligence
     }
 
-    class Priest extends GameCharacter {
+    Class Priest extends GameCharacter {
         - int wisdom
         + int heal(GameCharacter target)
     }
 
-    class Team {
+    Class Team {
         - String name
         + void addPlayer(GameCharacter player)
         + void removePlayer(GameCharacter player)
@@ -51,7 +51,7 @@ package "rpg" {
         + boolean hasLivingCharacters()
     }
 
-    interface CombatManager {
+    Interface CombatManager {
         + void startCombat(Team team1, Team team2)
         + void stopCombat()
         + boolean isCombatInProgress()
@@ -60,7 +60,7 @@ package "rpg" {
         + Team getWinner()
     }
 
-    interface TeamManager {
+    Interface TeamManager {
         + Team addTeam(String name)
         + void removeTeam(Team team)
         + void addCharacterToTeam(GameCharacter character, Team team)
@@ -69,19 +69,19 @@ package "rpg" {
     }
 }
 
-package "rpg.impl" {
-    class SimpleCombatManager implements CombatManager {
+Package "rpg.impl" {
+    Class SimpleCombatManager implements CombatManager {
         - Team team1
         - Team team2
         - boolean combatInProgress
         + void addCombatStateListener(CombatStateListener listener)
     }
 
-    class SimpleTeamManager implements TeamManager {
+    Class SimpleTeamManager implements TeamManager {
         - Map<String, Team> teams
     }
 
-    interface CombatStateListener {
+    Interface CombatStateListener {
         + void onCombatStarted(Team team1, Team team2)
         + void onCombatEnded(Team winner, Team loser)
         + void onTurnCompleted(Team activeTeam, Team opposingTeam)
@@ -89,37 +89,52 @@ package "rpg.impl" {
     }
 }
 
-package "rpg.gui" {
+Package "rpg.gui" {
 
-    class MainController implements CombatStateListener {
+    Class MainController implements CombatStateListener {
         + void initializeControllers()
     }
 
-    package "controllers" {
-        class CombatController implements CombatStateListener {
+    Package "controllers" {
+        Class CombatController implements CombatStateListener {
             + void startCombat()
             + void nextTurn()
             + void stopCombat()
         }
 
-        class TeamController {
+        Class TeamController {
             + void createTeam()
             + void selectTeamsForCombat()
         }
 
-        class UIController {
+        Class UIController {
             + void updateTeamViews(Team t1, Team t2)
             + void updateCombatStatus(String status, Color color)
         }
 
-        class LogController {
+        Class LogController {
             + void addLogMessage(String message)
         }
     }
 
-    package "components" {
-        class CharacterView
-        class TeamView
+    Package "components" {
+        Class CharacterView
+        Class TeamView
+    }
+}
+
+Package "rpg.factory" {
+    Interface CharacterCreator {
+    + GameCharacter createCharacter
+    }
+
+    Class WarriorCreator extends CharacterCreator {
+    }
+
+    Class WizardCreator extends CharacterCreator {
+    }
+
+    Class PriestCreator extends CharacterCreator {
     }
 }
 

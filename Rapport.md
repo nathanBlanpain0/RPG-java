@@ -8,4 +8,10 @@ Un singleton est un pattern garantissant l'existence d'une instance unique de la
 Dans le cas de GameConfiguration, cela permet d'assurer que les paramètres globaux du jeu comme la difficulté ou le
 nombre de personnages dans une équipe soient uniques et uniformes.
 
+## Factory 
+
+
+Le pattern factory est utilisé pour déléguer la création des objets à des sous classes spécialisées
+tout en garantissant une interface commune pour créer des objets de type Character.
+
 ## 
