@@ -6,7 +6,7 @@ skinparam classAttributeIconSize 0
 
 Package "rpg" {
 
-    Class GameConfiguration <<Singleton>> {
+    Class GameConfiguration {
         - {static} GameConfiguration instance
         - int level_difficulty
         - int team_size
@@ -43,28 +43,40 @@ Package "rpg" {
 
     Class Team {
         - String name
+        + String getName()
         + void addPlayer(GameCharacter player)
         + void removePlayer(GameCharacter player)
+        + void removePlayer(String name)
         + Team cloner()
+        + int size()
         + Collection<GameCharacter> getPlayers()
+        + boolean containsPlayer(String name)
+        + boolean containsPlayer(GameCharacter player)
         + Collection<GameCharacter> getLivingPlayers()
         + void reset()
         + boolean hasLivingCharacters()
     }
 
     Interface CombatManager {
-        + void startCombat(Team team1, Team team2)
-        + void stopCombat()
-        + boolean isCombatInProgress()
-        + void nextTurn()
-        + void executeTurn(Team team1, Team team2)
-        + Team getWinner()
+        + void startCombat(Team team1, Team team2);
+        + void stopCombat();
+        + boolean isCombatInProgress();
+        + void nextTurn();
+        + Team getWinner();
+        + Team getLoser();
+        + Team getTeam1();
+        + Team getTeam2();
+        + void executeTurn(Team team1, Team team2);
     }
 
     Interface TeamManager {
         + Team addTeam(String name)
         + void removeTeam(Team team)
+        + void removeCharacterFromTeam(GameCharacter character, Team team)
         + void addCharacterToTeam(GameCharacter character, Team team)
+        + GameCharacter getCharacter(Team team, String name)
+        + Collection<GameCharacter> getCharactersInTeam(Team team)
+        + Team copyTeam(String name, Team team);
         + Collection<Team> getTeams()
         + void resetTeams()
     }
