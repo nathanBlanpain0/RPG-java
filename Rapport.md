@@ -18,3 +18,9 @@ tout en garantissant une interface commune pour créer des objets de type Charac
 
 Le pattern protoype permet de construire des copies modifiables d'objets existants, 
 ce qui permet de faciliter la création d'équipe en partant d'un patron et non pas de zéro
+
+## Builder
+
+Le pattern builder permet de séparer en plusieurs méthodes la construction d'un objet, ce qui permet de construire 
+des objets complexes facilement. Dans notre cas, cela permet d'ajouter le nombre de personnages de notre choix à
+l'équipe plus simplement.

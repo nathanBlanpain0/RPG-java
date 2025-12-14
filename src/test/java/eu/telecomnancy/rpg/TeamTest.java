@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.Collection;
 
+import eu.telecomnancy.rpg.factory.WarriorCreator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -113,5 +114,18 @@ class TeamTest {
         
         assertTrue(team.containsPlayer(warrior));
         assertTrue(team.containsPlayer("TestWarrior"));
+    }
+
+    @Test
+    void testBuilder() {
+        WarriorCreator warriorCreator = new WarriorCreator();
+        Team warriors = new Team.Builder("warriors")
+                .withCharacter(warriorCreator.createCharacter("nathan"))
+                .withCharacter(warriorCreator.createCharacter("tempo_3"))
+                .withCharacter(warriorCreator.createCharacter("Raph'hôte"))
+                .build();
+        assertEquals(3, warriors.size());
+        assertEquals("warriors", warriors.getName());
+        assertTrue(warriors.containsPlayer("nathan"));
     }
 }

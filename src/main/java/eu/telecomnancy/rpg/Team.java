@@ -18,6 +18,11 @@ public class Team implements TeamPrototype {
         players= new ArrayList<GameCharacter>();
     }
 
+    private Team(Builder builder) {
+        this.name = builder.name;
+        this.players = builder.players;
+    }
+
     public String getName() {
         return name;
     }
@@ -115,5 +120,26 @@ public class Team implements TeamPrototype {
             }
         }
         return livingPlayers;
+    }
+
+    public static class Builder {
+        private String name;
+        private Collection<GameCharacter> players;
+
+        public Builder (String name) {
+            this.name = name;
+        }
+
+        public Builder withCharacter(GameCharacter player) {
+            if (players == null) {
+                players = new ArrayList<>();
+            }
+            this.players.add(player);
+            return this;
+        }
+
+        public Team build() {
+            return new Team(this);
+        }
     }
 }
