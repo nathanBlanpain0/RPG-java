@@ -1,11 +1,13 @@
 package eu.telecomnancy.rpg;
 
+import eu.telecomnancy.rpg.prototype.TeamPrototype;
+
 import java.util.ArrayList;
 import java.util.Collection;
 
 
 
-public class Team {
+public class Team implements TeamPrototype {
 
     private final String name;
 
@@ -13,7 +15,7 @@ public class Team {
 
     public Team(String name) {
         this.name = name;
-        players=new ArrayList<GameCharacter>();
+        players= new ArrayList<GameCharacter>();
     }
 
     public String getName() {
@@ -23,6 +25,7 @@ public class Team {
     public Collection<GameCharacter> getPlayers() {
         return players;
     }
+
     public void addPlayer(GameCharacter player) {
         players.add(player);
     }
@@ -60,6 +63,15 @@ public class Team {
 
     public boolean containsPlayer(GameCharacter player) {
         return players.contains(player);
+    }
+
+    @Override
+    public Team cloner() {
+        try {
+            return (Team) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new RuntimeException("Erreur de clonage de l'équipe", e);
+        }
     }
 
     public int size() {

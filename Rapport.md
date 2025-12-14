@@ -14,4 +14,7 @@ nombre de personnages dans une équipe soient uniques et uniformes.
 Le pattern factory est utilisé pour déléguer la création des objets à des sous classes spécialisées
 tout en garantissant une interface commune pour créer des objets de type Character.
 
-## 
+## Prototype 
+
+Le pattern protoype permet de construire des copies modifiables d'objets existants, 
+ce qui permet de faciliter la création d'équipe en partant d'un patron et non pas de zéro

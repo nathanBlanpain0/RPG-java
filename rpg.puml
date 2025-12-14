@@ -45,6 +45,7 @@ Package "rpg" {
         - String name
         + void addPlayer(GameCharacter player)
         + void removePlayer(GameCharacter player)
+        + Team cloner()
         + Collection<GameCharacter> getPlayers()
         + Collection<GameCharacter> getLivingPlayers()
         + void reset()
@@ -135,6 +136,18 @@ Package "rpg.factory" {
     }
 
     Class PriestCreator extends CharacterCreator {
+    }
+}
+
+Package "rpg.prototype" {
+
+    Interface TeamPrototype {
+    + cloner
+    }
+
+    Class GestionnaireTeam {
+    + createPrototype
+    + getPrototype
     }
 }
 
