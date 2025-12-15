@@ -1,6 +1,7 @@
 package eu.telecomnancy.rpg;
 
 
+import eu.telecomnancy.rpg.strategy.CharacterStrategy;
 import eu.telecomnancy.rpg.visitor.TeamVisitor;
 import eu.telecomnancy.rpg.visitor.Visitable;
 
@@ -10,6 +11,7 @@ public abstract class GameCharacter {
     private int health;
     private int experiencePoints;
     private int level;
+    private CharacterStrategy strategy;
 
 
     public GameCharacter(String name) {
@@ -17,6 +19,10 @@ public abstract class GameCharacter {
         this.experiencePoints = 0;
         this.level = 1;
     }
+
+    public CharacterStrategy getStrategy() {return strategy;}
+
+    public void setStrategy(CharacterStrategy strategy) {this.strategy = strategy;}
 
     // attack is a function of the level, the special capacity 
     // (intelligence points, strength points, ..), a random value

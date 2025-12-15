@@ -52,7 +52,7 @@ public class Priest extends GameCharacter {
     public int attack() {
         Random random = new Random();
         // L'attaque d'un prêtre est faible
-        return (wisdom / 2) + (getLevel() * 3) + random.nextInt(8);
+        return Math.round((((float) wisdom / 2) + (getLevel() * 3) + random.nextInt(8)) * getStrategy().multAttackStrategy());
     }
     
     @Override
@@ -65,7 +65,7 @@ public class Priest extends GameCharacter {
     @Override
     public int damage(int damage) {
         // Dégâts normaux
-        return damage;
+        return Math.round(damage*getStrategy().multDamageStrategy());
     }
     
     @Override

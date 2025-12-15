@@ -191,10 +191,33 @@ Package "rpg.visitor" {
     }
 }
 
+Package "rpg.strategy" {
+    Interface CharacterStrategy {
+    + multAttackStrategy
+    + multDamageStrategy
+    }
+
+    Class AgressiveStrategy implements CharacterStrategy {
+    float attStrat
+    float defStrat
+    }
+
+    Class NeutralStrategy implements CharacterStrategy {
+    float attStrat
+    float defStrat
+    }
+
+    Class DefensiveStrategy implements CharacterStrategy{
+    float attStrat
+    float defStrat
+    }
+}
+
 ' Relationships
 Builder *-- Team
 Team "1" o-- "*" GameCharacter : contains
 Team <|.. rpg.prototype.TeamPrototype
+GameCharacter "*" <-- "1" CharacterStrategy
 SimpleCombatManager o-- "*" CombatStateListener : notifies
 
 ' GUI Relationships
