@@ -1,13 +1,15 @@
 package eu.telecomnancy.rpg;
 
 import eu.telecomnancy.rpg.prototype.TeamPrototype;
+import eu.telecomnancy.rpg.visitor.TeamVisitor;
+import eu.telecomnancy.rpg.visitor.Visitable;
 
 import java.util.ArrayList;
 import java.util.Collection;
 
 
 
-public class Team implements TeamPrototype {
+public class Team implements TeamPrototype, Visitable {
 
     private final String name;
 
@@ -141,5 +143,9 @@ public class Team implements TeamPrototype {
         public Team build() {
             return new Team(this);
         }
+    }
+
+    public void accept(TeamVisitor visitor, int value, GameCharacter... character) {
+        visitor.VisitTeam(this, value, character);
     }
 }

@@ -3,7 +3,7 @@ package eu.telecomnancy.rpg;
 import java.util.Random;
 
 /**
- * Classe représentant un Prêtre, un personnage spécialisé dans les soins.
+ * Classe représentant un Prêtre, un personnage spécialisé dans  les soins.
  */
 public class Priest extends GameCharacter {
 

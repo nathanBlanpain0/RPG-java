@@ -41,7 +41,7 @@ Package "rpg" {
         + int heal(GameCharacter target)
     }
 
-    Class Team {
+    Class Team implements TeamPrototype, Visitable {
         - String name
         - Collection<gameCharacter>
         + String getName()
@@ -171,9 +171,30 @@ Package "rpg.prototype" {
     }
 }
 
+Package "rpg.visitor" {
+
+    Interface TeamVisitor {
+    + visitTeam(Team team, int value, GameCharacter... cibles)
+    }
+
+    Interface Visitable {
+    + accept(Team team, int value, GameCharacter... cibles)
+    }
+
+    Class BuffVisitor implements TeamVisitor {
+    }
+
+    Class HealVisitor implements TeamVisitor {
+    }
+
+    Class DamageVisitor implements TeamVisitor {
+    }
+}
+
 ' Relationships
 Builder *-- Team
 Team "1" o-- "*" GameCharacter : contains
+Team <|.. rpg.prototype.TeamPrototype
 SimpleCombatManager o-- "*" CombatStateListener : notifies
 
 ' GUI Relationships

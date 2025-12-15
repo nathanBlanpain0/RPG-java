@@ -1,6 +1,8 @@
 package eu.telecomnancy.rpg;
 
 
+import eu.telecomnancy.rpg.visitor.TeamVisitor;
+import eu.telecomnancy.rpg.visitor.Visitable;
 
 public abstract class GameCharacter {
 
@@ -124,4 +126,5 @@ public abstract class GameCharacter {
     public boolean isDead() {
         return health <= 0;
     }
+
 }
