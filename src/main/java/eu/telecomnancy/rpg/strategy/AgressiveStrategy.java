@@ -2,8 +2,8 @@ package eu.telecomnancy.rpg.strategy;
 
 public class AgressiveStrategy implements CharacterStrategy{
     
-    float attStrat = 1.2F;
-    float defStrat = 0.8F;
+    float attStrat = 1.5F;
+    float defStrat = 1.5F;
 
     @Override
     public float multAttackStrategy() {

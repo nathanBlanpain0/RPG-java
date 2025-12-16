@@ -27,7 +27,7 @@ public class Wizard extends GameCharacter {
      @Override
      public int attack() {
          // L'attaque d'un magicien est basée sur l'intelligence et peut être très puissante
-        return Math.round((intelligence + (getLevel() * 7) + RANDOM.nextInt(15))*getStrategy().multDamageStrategy());
+        return Math.round((intelligence + (getLevel() * 7) + RANDOM.nextInt(15))*getStrategy().multAttackStrategy());
      }
 
 @Override

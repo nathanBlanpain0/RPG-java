@@ -25,7 +25,7 @@ public class Warrior extends GameCharacter {
 @Override
      public int attack() {
          // L'attaque est basée sur la force et le niveau, avec un facteur aléatoire
-        return Math.round((strength + (getLevel() * 5) + RANDOM.nextInt(10)) * getStrategy().multAttackStrategy());
+        return Math.round((strength + (getLevel() * 5) + RANDOM.nextInt(10))*getStrategy().multAttackStrategy());
      }
 
 @Override
