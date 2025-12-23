@@ -1,4 +1,4 @@
-#  Rapports sur les patterns
+#  Rapports sur les patterns de conception
 
 ## Singleton
 
@@ -39,7 +39,15 @@ strategies.
 
 ## Observer 
 
-le pattern "observer" permet de prévenir les bons objets des changements qui les concernent, cela permet d'éviter les 
+Le pattern "observer" permet de prévenir les bons objets des changements qui les concernent, cela permet d'éviter les 
 questionnements à répétition tout en envoyant l'information qu'aux patterns abonnés au store.
 
 Pour le rpg, on peut ainsi vérifier l'état de nos joueurs (vie et experience)
+
+## Decorator
+
+Le pattern "decorator" permet de modifier temporairement les methodes et les attributs d'une classe ou d'en ajouter de 
+nouvelles pour modifier le comportement de l'objet. 
+
+C'est très intéressant dans le rpg pour ajouter des modificateurs temporaires aux personnages (équipements => armure, 
+états temporaires => invincibilité).

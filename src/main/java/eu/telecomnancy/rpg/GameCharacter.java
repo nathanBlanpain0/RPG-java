@@ -118,7 +118,9 @@ public abstract class GameCharacter {
 
     public void setExperiencePoints(int experiencePoints) {
         this.experiencePoints = experiencePoints;
-        gestionnaireAlert.setAlert(this, "exp");
+        if (gestionnaireAlert != null) {
+            gestionnaireAlert.setAlert(this, "exp");
+        }
     }
 
     public int getLevel() {
@@ -139,7 +141,9 @@ public abstract class GameCharacter {
      * @return true si le personnage est mort, false sinon
      */
     public boolean isDead() {
-        gestionnaireAlert.setAlert(this, "life");
+        if (gestionnaireAlert != null) {
+            gestionnaireAlert.setAlert(this, "life");
+        }
         return health <= 0;
     }
 
