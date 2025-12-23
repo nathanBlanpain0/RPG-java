@@ -198,18 +198,38 @@ Package "rpg.strategy" {
     }
 
     Class AgressiveStrategy implements CharacterStrategy {
-    float attStrat
-    float defStrat
+    - float attStrat
+    - float defStrat
     }
 
     Class NeutralStrategy implements CharacterStrategy {
-    float attStrat
-    float defStrat
+    - float attStrat
+    - float defStrat
     }
 
     Class DefensiveStrategy implements CharacterStrategy{
-    float attStrat
-    float defStrat
+    - float attStrat
+    - float defStrat
+    }
+}
+
+Package "rpg.observer" {
+    Interface CharacterObserver {
+    + update(GameCharacter character, String type)
+    }
+
+    Class LevelUpObserver implements CharacterObserver {
+    }
+
+    Class DeathObserver implements CharacterObserver{
+    }
+
+    Class GestionnaireAlert {
+    - List<CharacterObserver> observerListe
+    + addObserver(CharacterObserver observer, String type);
+    + deleteObserver(CharacterObserver observer);
+    + notifyObserver(GameCharacter character, String type);
+    + setAlert(GameCharacter character, String type);
     }
 }
 
@@ -218,6 +238,8 @@ Builder *-- Team
 Team "1" o-- "*" GameCharacter : contains
 Team <|.. rpg.prototype.TeamPrototype
 GameCharacter "*" <-- "1" CharacterStrategy
+GameCharacter <-- "1" GestionnaireAlert
+GestionnaireAlert <-- "*" CharacterObserver
 SimpleCombatManager o-- "*" CombatStateListener : notifies
 
 ' GUI Relationships

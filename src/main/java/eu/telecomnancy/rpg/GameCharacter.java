@@ -1,9 +1,8 @@
 package eu.telecomnancy.rpg;
 
 
+import eu.telecomnancy.rpg.observer.GestionnaireAlert;
 import eu.telecomnancy.rpg.strategy.CharacterStrategy;
-import eu.telecomnancy.rpg.visitor.TeamVisitor;
-import eu.telecomnancy.rpg.visitor.Visitable;
 
 public abstract class GameCharacter {
 
@@ -12,6 +11,7 @@ public abstract class GameCharacter {
     private int experiencePoints;
     private int level;
     private CharacterStrategy strategy;
+    private GestionnaireAlert  gestionnaireAlert;
 
 
     public GameCharacter(String name) {
@@ -24,7 +24,15 @@ public abstract class GameCharacter {
 
     public void setStrategy(CharacterStrategy strategy) {this.strategy = strategy;}
 
-    // attack is a function of the level, the special capacity 
+    public GestionnaireAlert getGestionnaireAlert() {
+        return gestionnaireAlert;
+    }
+
+    public void setGestionnaireAlert(GestionnaireAlert gestionnaireAlert) {
+        this.gestionnaireAlert = gestionnaireAlert;
+    }
+
+    // attack is a function of the level, the special capacity
     // (intelligence points, strength points, ..), a random value
     // and some modifiers (decorators, strategy, etc )
     public abstract int attack();
@@ -110,6 +118,7 @@ public abstract class GameCharacter {
 
     public void setExperiencePoints(int experiencePoints) {
         this.experiencePoints = experiencePoints;
+        gestionnaireAlert.setAlert(this, "exp");
     }
 
     public int getLevel() {
@@ -130,6 +139,7 @@ public abstract class GameCharacter {
      * @return true si le personnage est mort, false sinon
      */
     public boolean isDead() {
+        gestionnaireAlert.setAlert(this, "life");
         return health <= 0;
     }
 
